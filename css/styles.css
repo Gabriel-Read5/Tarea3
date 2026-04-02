@@ -54,3 +54,10 @@ li {
   display: flex;
   gap: 8px;
 }
+
+.panel {
+  background: #dfefff;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}

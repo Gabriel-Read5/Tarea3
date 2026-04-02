@@ -24,6 +24,8 @@ function renderizarTareas() {
     `;
 
     listaTareas.appendChild(li);
+     document.getElementById("total-tareas").textContent = tareas.length;
+
   });
 }
 
