@@ -1,9 +1,8 @@
-// Gabriel Read
-
 const formulario = document.getElementById("form-tarea");
 const inputId = document.getElementById("id-tarea");
 const inputNombre = document.getElementById("nombre-tarea");
 const listaTareas = document.getElementById("lista-tareas");
+const inputBuscador = document.getElementById("buscador");
 
 let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
 
@@ -14,18 +13,26 @@ function guardarEnLocalStorage() {
 function renderizarTareas() {
   listaTareas.innerHTML = "";
 
-  tareas.forEach((tarea) => {
-    const li = document.createElement("li");
+  const textoBusqueda = inputBuscador.value.toLowerCase();
 
-    li.innerHTML = `
-      <span>${tarea.nombre} - ${tarea.fecha || "Sin fecha"}</span>
-      <div class="acciones">
+  const tareasFiltradas = tareas.filter((tarea) =>
+    tarea.nombre.toLowerCase().includes(textoBusqueda)
+  );
+
+  tareasFiltradas.forEach((tarea) => {
+    const fila = document.createElement("tr");
+
+    fila.innerHTML = `
+      <td>${tarea.id}</td>
+      <td>${tarea.nombre}</td>
+      <td>${tarea.fecha || "Sin fecha"}</td>
+      <td>
         <button onclick="editarTarea(${tarea.id})">Editar</button>
         <button onclick="eliminarTarea(${tarea.id})">Eliminar</button>
-      </div>
+      </td>
     `;
 
-    listaTareas.appendChild(li);
+    listaTareas.appendChild(fila);
   });
 }
 
@@ -35,7 +42,10 @@ formulario.addEventListener("submit", function (e) {
   const id = inputId.value;
   const nombre = inputNombre.value.trim();
 
-  if (!nombre) return;
+  if (!nombre || nombre.length < 3) {
+    alert("La tarea debe tener al menos 3 caracteres.");
+    return;
+  }
 
   if (id) {
     tareas = tareas.map((tarea) =>
@@ -46,10 +56,11 @@ formulario.addEventListener("submit", function (e) {
     const fechaFormateada = fecha.toLocaleDateString("es-DO");
 
     tareas.push({
-     id: Date.now(),
-     nombre,
-     fecha: fechaFormateada
-});
+      id: Date.now(),
+      nombre,
+      fecha: fechaFormateada
+    });
+  }
 
   guardarEnLocalStorage();
   renderizarTareas();
@@ -68,5 +79,7 @@ function eliminarTarea(id) {
   guardarEnLocalStorage();
   renderizarTareas();
 }
+
+inputBuscador.addEventListener("input", renderizarTareas);
 
 renderizarTareas();
