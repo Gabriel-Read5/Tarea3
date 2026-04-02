@@ -33,12 +33,16 @@ formulario.addEventListener("submit", function (e) {
   const id = inputId.value;
   const nombre = inputNombre.value.trim();
 
-  if (!nombre) return;
+  if (!nombre || nombre.length < 3) {
+  alert("La tarea debe tener al menos 3 caracteres.");
+  return;
+  }
 
   if (id) {
     tareas = tareas.map((tarea) =>
       tarea.id == id ? { ...tarea, nombre } : tarea
     );
+
   } else {
     tareas.push({
       id: Date.now(),
