@@ -2,6 +2,7 @@ const formulario = document.getElementById("form-tarea");
 const inputId = document.getElementById("id-tarea");
 const inputNombre = document.getElementById("nombre-tarea");
 const listaTareas = document.getElementById("lista-tareas");
+const inputBuscador = document.getElementById("buscador");
 
 let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
 
@@ -12,7 +13,13 @@ function guardarEnLocalStorage() {
 function renderizarTareas() {
   listaTareas.innerHTML = "";
 
-  tareas.forEach((tarea) => {
+  const textoBusqueda = inputBuscador ? inputBuscador.value.toLowerCase() : "";
+
+  const tareasFiltradas = tareas.filter((tarea) =>
+    tarea.nombre.toLowerCase().includes(textoBusqueda)
+  );
+
+  tareasFiltradas.forEach((tarea) => {
     const li = document.createElement("li");
 
     li.innerHTML = `
@@ -25,6 +32,15 @@ function renderizarTareas() {
 
     listaTareas.appendChild(li);
   });
+
+  const total = document.getElementById("total-tareas");
+  if (total) {
+    total.textContent = tareas.length;
+  }
+}
+
+if (inputBuscador) {
+  inputBuscador.addEventListener("input", renderizarTareas);
 }
 
 formulario.addEventListener("submit", function (e) {
