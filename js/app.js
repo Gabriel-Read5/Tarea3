@@ -16,7 +16,7 @@ function renderizarTareas() {
     const li = document.createElement("li");
 
     li.innerHTML = `
-      <span>${tarea.nombre}</span>
+      <span>${tarea.nombre} - ${tarea.fecha || "Sin fecha"}</span>
       <div class="acciones">
         <button onclick="editarTarea(${tarea.id})">Editar</button>
         <button onclick="eliminarTarea(${tarea.id})">Eliminar</button>
@@ -40,11 +40,14 @@ formulario.addEventListener("submit", function (e) {
       tarea.id == id ? { ...tarea, nombre } : tarea
     );
   } else {
+    const fecha = new Date();
+    const fechaFormateada = fecha.toLocaleDateString("es-DO");
+
     tareas.push({
-      id: Date.now(),
-      nombre
-    });
-  }
+     id: Date.now(),
+     nombre,
+     fecha: fechaFormateada
+});
 
   guardarEnLocalStorage();
   renderizarTareas();
