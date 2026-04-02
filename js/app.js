@@ -1,3 +1,5 @@
+// Gabriel Read
+
 const formulario = document.getElementById("form-tarea");
 const inputId = document.getElementById("id-tarea");
 const inputNombre = document.getElementById("nombre-tarea");
